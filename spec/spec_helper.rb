@@ -10,4 +10,4 @@ RSpec.configure do |config|
   config.disable_monkey_patching!
 end
 
-require "#{File.dirname(__FILE__)}/support/test_app"
+require_relative "support/test_app"
