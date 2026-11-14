@@ -174,7 +174,7 @@ Have a question or need assistance? Open a discussion in the [discussions sectio
 
 ### Contributing Code
 
-Any open issue is free to pick up or discuss. Check the [project board](https://github.com/users/brownboxdev/projects/14) or [issues tab](https://github.com/brownboxdev/kreds/issues).
+Any open issue is free to pick up or discuss. Check the [issues tab](https://github.com/brownboxdev/kreds/issues).
 
 Before contributing, please read the [contributing guidelines](https://github.com/brownboxdev/kreds/blob/master/CONTRIBUTING.md).
 
