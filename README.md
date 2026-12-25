@@ -65,7 +65,7 @@ bundle install
 Fetches credentials from the Rails credentials store.
 
 **Parameters:**
-- `*keys` - Variable number of symbols representing the key path
+- `*keys` - Variable number of symbols or strings representing the key path
 - `var` - Optional environment variable name as fallback
 - `&block` - Optional block to execute if fetch fails
 
@@ -74,6 +74,7 @@ Fetches credentials from the Rails credentials store.
 **Raises:**
 - `Kreds::UnknownCredentialsError` - if the key path doesn't exist
 - `Kreds::BlankCredentialsError` - if the value exists but is blank
+- `Kreds::Error` - if both the credential and `var` fallback fail
 
 ```ruby
 # Basic usage
