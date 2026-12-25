@@ -2,6 +2,7 @@ module Kreds
   module Fetch
     def fetch!(*keys, var: nil, &)
       symbolized_keys = Kreds::Inputs.process(keys, as: :symbol_array)
+      validated_var = Kreds::Inputs.process(var, as: :non_empty_string, optional: true)
 
       path = []
 
@@ -10,7 +11,7 @@ module Kreds
         fetch_key(hash, key, path, symbolized_keys)
       end
     rescue Kreds::BlankCredentialsError, Kreds::UnknownCredentialsError => e
-      fallback_to_var(e, Kreds::Inputs.process(var, as: :non_empty_string, optional: true), &)
+      fallback_to_var(e, validated_var, &)
     end
 
     def env_fetch!(*keys, var: nil, &)

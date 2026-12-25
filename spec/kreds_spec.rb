@@ -42,6 +42,16 @@ RSpec.describe Kreds do
         expect { described_class.fetch!(:foo, 42) }
           .to raise_error(Kreds::InvalidArgumentError, "Expected an array of symbols or strings, got `[:foo, 42]`")
       end
+
+      it "raises error for invalid var type" do
+        expect { described_class.fetch!(:foo, :bar, :baz, var: 42) }
+          .to raise_error(Kreds::InvalidArgumentError, "Expected a non-empty string, got `42`")
+      end
+
+      it "raises error for empty var" do
+        expect { described_class.fetch!(:foo, :bar, :baz, var: "") }
+          .to raise_error(Kreds::InvalidArgumentError, 'Expected a non-empty string, got `""`')
+      end
     end
 
     context "without environment variable fallback" do
@@ -79,11 +89,6 @@ RSpec.describe Kreds do
     end
 
     context "with environment variable fallback" do
-      it "raises error for invalid var type when fallback is needed" do
-        expect { described_class.fetch!(:bad, var: 42) }
-          .to raise_error(Kreds::InvalidArgumentError, "Expected a non-empty string, got `42`")
-      end
-
       context "when env var exists" do
         it "returns credentials when available" do
           expect(described_class.fetch!(:foo, :bar, :baz, var: "RAILS_ENV")).to eq(42)
@@ -157,9 +162,14 @@ RSpec.describe Kreds do
         .to raise_error(Kreds::InvalidArgumentError, "Expected an array of symbols or strings, got `[:foo, 42]`")
     end
 
-    it "raises error for invalid var type when fallback is needed" do
-      expect { described_class.env_fetch!(:bad, var: 42) }
+    it "raises error for invalid var type" do
+      expect { described_class.env_fetch!(:foo, var: 42) }
         .to raise_error(Kreds::InvalidArgumentError, "Expected a non-empty string, got `42`")
+    end
+
+    it "raises error for empty var" do
+      expect { described_class.env_fetch!(:foo, var: "") }
+        .to raise_error(Kreds::InvalidArgumentError, 'Expected a non-empty string, got `""`')
     end
 
     context "without var" do
