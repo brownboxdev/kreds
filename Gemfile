@@ -5,7 +5,7 @@ gemspec
 rails_version = ENV.fetch("RAILS_VERSION", "~> 7.2")
 
 gem "byebug"
-gem "rails", rails_version
+gem "railties", rails_version
 gem "rake"
 gem "rspec"
 gem "rspec-rails"

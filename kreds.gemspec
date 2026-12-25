@@ -16,7 +16,7 @@ Gem::Specification.new do |spec|
   spec.summary = "The missing shorthand for Rails credentials"
   spec.description = "Simpler and safer Rails credentials access with blank value detection and clear error messages"
   spec.license = "MIT"
-  spec.required_ruby_version = ">= 3.3", "< 4.1"
+  spec.required_ruby_version = ">= 3.3", "< 4.2"
 
   spec.files = [
     "kreds.gemspec", "README.md", "CHANGELOG.md", "LICENSE.txt"
@@ -24,5 +24,6 @@ Gem::Specification.new do |spec|
 
   spec.require_paths = ["lib"]
 
-  spec.add_dependency "rails", ">= 7.2", "< 8.2"
+  spec.add_dependency "activesupport", ">= 7.2", "< 8.2"
+  spec.add_dependency "railties", ">= 7.2", "< 8.2"
 end
