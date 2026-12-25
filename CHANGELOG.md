@@ -1,3 +1,8 @@
+## v2.0.2
+
+- Added support for Ruby 4.1
+- Minor improvements
+
 ## v2.0.1
 
 - Fixed `false` credential values being treated as blank
